@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Biggi Data Promo Ticket</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#000000;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+background:#ff6600;
+border:none;
+color:white;
+font-weight:bold;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
+}
+
+.ticket{
+margin-top:20px;
+padding:20px;
+border:2px dashed #333;
+display:none;
+background:white;
+}
+
+.biggidatalog{
+width:80px;
+display:block;
+margin:0 auto 10px auto;
+object-fit:contain;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Biggi Data Promo Ticket</h2>
+
+<input type="text" id="name" placeholder="Marketer Name">
+
+<input type="text" id="id" placeholder="Marketer ID">
+
+<button onclick="generateTicket()">Generate Ticket</button>
+
+<div class="ticket" id="ticket">
+
+<img src="biggidatalog.png" alt="logo" class="biggidatalog">
+
+<h3 id="ticketno"></h3>
+
+<p id="marketername"></p>
+
+<p id="marketerid"></p>
+
+<button onclick="downloadTicket()">Download Ticket</button>
+
+</div>
+
+</div>
+
+<script>
+
+function generateTicket(){
+
+let name=document.getElementById("name").value;
+let id=document.getElementById("id").value;
+
+if(!name || !id){
+alert("Please enter marketer name and ID");
+return;
+}
+
+let url="https://script.google.com/macros/s/AKfycbxDacaKEELrERqTN5qnYQVT6hzDI-mwQ8thHPu-yQmy5s_O7NLK4gF4uv63ollKU4KT/exec?name="
++encodeURIComponent(name)+"&id="+encodeURIComponent(id);
+
+fetch(url)
+.then(response=>response.text())
+.then(ticket=>{
+
+document.getElementById("ticketno").innerHTML="Ticket No: "+ticket;
+document.getElementById("marketername").innerHTML="Marketer: "+name;
+document.getElementById("marketerid").innerHTML="ID: "+id;
+
+document.getElementById("ticket").style.display="block";
+
+});
+
+}
+
+// DOWNLOAD FUNCTION
+function downloadTicket(){
+
+let ticketElement = document.getElementById("ticket");
+
+html2canvas(ticketElement).then(canvas => {
+
+let link = document.createElement("a");
+link.download = "Biggi-Data-Ticket.png";
+link.href = canvas.toDataURL("image/png");
+link.click();
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
